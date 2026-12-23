@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>RRB Group D 90-Day Master Prep</title>
+<style>
+:root {
+  --bg:#0b1220;
+  --panel:#151f30;
+  --panel2:#1d2a3e;
+  --text:#edf3ff;
+  --muted:#9aabc2;
+  --green:#55d6a5;
+  --blue:#66aaff;
+  --red:#ff7272;
+  --border:#2a3a51;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.5 Arial,sans-serif;
+}
+header {
+  padding:20px 15px;
+  background:linear-gradient(120deg,#14243a,#183c48);
+}
+header h1 {margin:0;font-size:22px}
+header p {margin:5px 0;color:#c0d1e8;font-size:13px}
+nav {
+  display:flex;
+  gap:7px;
+  overflow:auto;
+  padding:9px;
+  background:#101a29;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav button {
+  white-space:nowrap;
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+nav button.active {
+  background:var(--green);
+  color:#092016;
+}
+main {max-width:1000px;margin:auto;padding:12px}
+.page {display:none}
+.page.active {display:block}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:15px;
+  margin-bottom:13px;
+}
+h2 {font-size:19px;margin:0 0 12px}
+h3 {font-size:16px}
+.small {font-size:13px;color:var(--muted)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+  gap:9px;
+}
+.stat {
+  background:var(--panel2);
+  padding:13px;
+  border-radius:10px;
+}
+.stat strong {
+  display:block;
+  font-size:24px;
+  color:var(--green);
+}
+button {
+  cursor:pointer;
+  padding:11px 13px;
+  background:var(--green);
+  color:#092016;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+button.secondary {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+}
+button.danger {background:#7b303b;color:white}
+button:disabled {opacity:.45}
+input,select {
+  width:100%;
+  padding:11px;
+  margin:5px 0 12px;
+  border-radius:8px;
+  background:#0d1726;
+  border:1px solid var(--border);
+  color:var(--text);
+}
+label {font-size:13px;color:var(--muted)}
+.row {display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>* {flex:1}
+.progress {
+  height:10px;
+  background:#26364b;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress span {
+  display:block;
+  height:100%;
+  background:var(--green);
+}
+.day {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:9px;
+  padding:11px;
+  background:var(--panel2);
+  border-radius:9px;
+  margin:7px 0;
+}
+.day small {display:block;color:var(--muted)}
+.tag {
+  font-size:11px;
+  padding:4px 7px;
+  border-radius:6px;
+  background:#29445a;
+  color:#bce6ff;
+}
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  margin:7px 0;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  font-weight:normal;
+}
+.option.correct {border-color:var(--green);background:#173c35}
+.option.wrong {border-color:var(--red);background:#472630}
+.question {font-size:17px;margin:15px 0}
+.explanation {
+  padding:12px;
+  background:#102b28;
+  border-left:3px solid var(--green);
+  border-radius:7px;
+  margin-top:10px;
+}
+.hidden {display:none!important}
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:22px;
+  font-size:12px;
+}
+@media(max-width:600px) {
+  main {padding:9px}
+  .card {padding:12px}
+  header h1 {font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🚆 RRB GROUP D MASTER PREPARATION</h1>
+<p>90 Days • 1,200 Daily Questions • Lessons • Mock Tests • Progress</p>
+</header>
+
+<nav>
+<button class="active" data-page="dashboard">Dashboard</button>
+<button data-page="course">90 Days</button>
+<button data-page="practice">Daily Questions</button>
+<button data-page="mock">Mock Test</button>
+<button data-page="notes">Notes</button>
+<button data-page="progress">Progress</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+<div class="card">
+<h2>Your preparation dashboard</h2>
+<p class="small">Your daily target is 300 questions in each subject.</p>
+<div class="grid">
+<div class="stat"><strong id="dDays">0</strong>Days completed</div>
+<div class="stat"><strong id="dAttempt">0</strong>Questions attempted</div>
+<div class="stat"><strong id="dAccuracy">0%</strong>Accuracy</div>
+<div class="stat"><strong id="dToday">0/1200</strong>Today's progress</div>
+</div>
+</div>
+
+<div class="card">
+<h2>90-day course progress</h2>
+<div class="progress"><span id="courseBar" style="width:0%"></span></div>
+<p class="small" id="courseText">0 / 90 days completed</p>
+</div>
+
+<div class="card">
+<h2>Today's study timetable — 6 hours</h2>
+<div id="routine"></div>
+</div>
+
+<div class="card">
+<h2>Continue preparation</h2>
+<p id="nextDay">Day 1</p>
+<button onclick="showPage('practice')">Start today's questions</button>
+</div>
+</section>
+
+<section id="course" class="page">
+<div class="card">
+<h2>90-Day Study Plan</h2>
+<input id="searchDay" placeholder="Search day or topic..." oninput="renderDays()">
+<select id="phase" onchange="renderDays()">
+<option>All</option>
+<option>Foundation</option>
+<option>Practice</option>
+<option>Revision</option>
+</select>
+<div id="days"></div>
+</div>
+
+<div class="card hidden" id="dayDetails">
+<h2 id="dayHeading"></h2>
+<p id="dayTopics" class="small"></p>
+<div id="dayChecklist"></div>
+<button onclick="completeDay()">Mark day completed</button>
+</div>
+</section>
+
+<section id="practice" class="page">
+<div class="card">
+<h2>Daily 1,200 Questions</h2>
+<p class="small">Choose your day and subject. Each subject has a target of 300 questions.</p>
+
+<label>Select study day</label>
+<select id="studyDay"></select>
+
+<label>Select subject</label>
+<select id="subject">
+<option>All Subjects</option>
+<option>Mathematics</option>
+<option>Reasoning</option>
+<option>General Science</option>
+<option>General Awareness</option>
+</select>
+
+<label>Questions per session</label>
+<select id="batch">
+<option value="25">25 Questions</option>
+<option value="50">50 Questions</option>
+<option value="100">100 Questions</option>
+<option value="150">150 Questions</option>
+<option value="300">300 Questions</option>
+<option value="1200">All 1,200 Questions</option>
+</select>
+
+<button onclick="startPractice()">Start Practice</button>
+<div id="dailyCounts" class="small"></div>
+</div>
+
+<div class="card hidden" id="quiz">
+<div class="row">
+<span class="tag" id="qSubject"></span>
+<span id="qNumber" style="text-align:right"></span>
+</div>
+<div class="question" id="qText"></div>
+<div id="qOptions"></div>
+<div id="qExplanation"></div>
+<div class="row">
+<button class="secondary" onclick="skipQuestion()">Skip</button>
+<button id="nextQuestion" onclick="nextQuestion()" disabled>Next</button>
+</div>
+</div>
+
+<div class="card hidden" id="quizResult"></div>
+</section>
+
+<section id="mock" class="page">
+<div class="card">
+<h2>Full CBT Mock Test</h2>
+<p>100 questions • 90 minutes • 1/3 negative marking.</p>
+<p class="small">Practice simulation, not an official previous-year paper.</p>
+<button onclick="startMock()">Start Mock Test</button>
+</div>
+
+<div class="card hidden" id="mockBox">
+<div class="row">
+<b id="mockNumber"></b>
+<b id="clock" style="text-align:right"></b>
+</div>
+<div class="question" id="mockText"></div>
+<div id="mockOptions"></div>
+<div class="row">
+<button class="secondary" onclick="moveMock(-1)">Previous</button>
+<button class="secondary" onclick="moveMock(1)">Next</button>
+<button onclick="submitMock()">Submit Test</button>
+</div>
+</div>
+
+<div class="card hidden" id="mockResult"></div>
+</section>
+
+<section id="notes" class="page">
+<div class="card">
+<h2>Mathematics Formula Sheet</h2>
+<p>Percentage = Part / Whole × 100</p>
+<p>Profit = Selling Price − Cost Price</p>
+<p>Profit % = Profit / Cost Price × 100</p>
+<p>Loss = Cost Price − Selling Price</p>
+<p>Simple Interest = P × R × T / 100</p>
+<p>Compound Interest = P(1 + R/100)<sup>T</sup> − P</p>
+<p>Speed = Distance / Time</p>
+<p>Distance = Speed × Time</p>
+<p>Average = Sum / Number of observations</p>
+<p>One-day work = 1 / Total days</p>
+<p>Square area = Side²</p>
+<p>Rectangle area = Length × Breadth</p>
+<p>Circle area = πr²</p>
+<p>Cube volume = a³</p>
+<p>Cylinder volume = πr²h</p>
+</div>
+
+<div class="card">
+<h2>Reasoning Notes</h2>
+<ul>
+<li>Alphabet position: A=1 to Z=26.</li>
+<li>Number series: check differences and multiplication.</li>
+<li>Direction: draw a compass.</li>
+<li>Blood relation: draw a family tree.</li>
+<li>Syllogism: use Venn diagrams.</li>
+<li>Coding: check letter positions and shifts.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>General Science Notes</h2>
+<p>Biology: Cell, tissues, nutrition, life processes, respiration, circulation, excretion, reproduction and heredity.</p>
+<p>Physics: Motion, force, gravitation, work, energy, sound, light, electricity and magnetism.</p>
+<p>Chemistry: Atoms, molecules, reactions, acids, bases, salts, metals, non-metals and carbon compounds.</p>
+</div>
+
+<div class="card">
+<h2>General Awareness Notes</h2>
+<p>History, Constitution, Indian geography, economy, government schemes, awards, sports, books, culture, national parks, organisations, science and technology.</p>
+<p class="small">Update current affairs monthly using recent reliable sources.</p>
+</div>
+</section>
+
+<section id="progress" class="page">
+<div class="card">
+<h2>Your Progress</h2>
+<div class="grid">
+<div class="stat"><strong id="pDays">0</strong>Days completed</div>
+<div class="stat"><strong id="pAttempt">0</strong>Attempted</div>
+<div class="stat"><strong id="pCorrect">0</strong>Correct</div>
+<div class="stat"><strong id="pAccuracy">0%</strong>Accuracy</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Backup your progress</h2>
+<p class="small">Progress is stored on this device. Download a backup regularly.</p>
+<button onclick="exportBackup()">Download Backup</button>
+<label>Restore backup JSON</label>
+<input type="file" id="backupFile" accept=".json">
+<button class="secondary" onclick="importBackup()">Restore Backup</button>
+</div>
+
+<div class="card">
+<h2>Reset progress</h2>
+<button class="danger" onclick="resetProgress()">Reset All Progress</button>
+</div>
+</section>
+
+</main>
+
+<footer>RRB Group D Preparation Companion • Study consistently every day.</footer>
+
+<script>
+const KEY="RRB_GROUP_D_MASTER_1200";
+function freshState(){
+ return {
+  completed:[],
+  attempted:0,
+  correct:0,
+  wrong:0,
+  skipped:0,
+  daily:{},
+  tasks:{},
+  mocks:[]
+ };
+}
+function loadState(){
+ try {
+  return JSON.parse(localStorage.getItem(KEY)) || freshState();
+ } catch(e) {
+  return freshState();
+ }
+}
+let state=loadState();
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(state));
+ updateDashboard();
+ updateProgress();
+}
+
+const syllabus={
+ "Mathematics":[
+ "Number System","BODMAS","LCM and HCF","Fractions","Decimals",
+ "Percentage","Ratio and Proportion","Average","Profit and Loss",
+ "Discount","Simple Interest","Compound Interest","Time and Work",
+ "Pipes and Cisterns","Speed Time Distance","Train Problems",
+ "Boats and Streams","Mensuration 2D","Mensuration 3D","Algebra",
+ "Geometry","Trigonometry","Statistics","Age Problems","Calendar and Clock"
+ ],
+ "Reasoning":[
+ "Analogy","Classification","Number Series","Alphabet Series",
+ "Coding and Decoding","Mathematical Operations","Blood Relations",
+ "Direction Sense","Ranking","Syllogism","Venn Diagrams",
+ "Statement and Conclusion","Seating Arrangement","Puzzles",
+ "Word Formation","Counting Figures","Mirror Images","Water Images",
+ "Non-Verbal Series","Calendar Reasoning"
+ ],
+ "General Science":[
+ "Cell","Plant and Animal Tissues","Nutrition","Life Processes",
+ "Photosynthesis","Digestion","Respiration","Transportation",
+ "Excretion","Control and Coordination","Reproduction","Heredity",
+ "Motion","Force","Gravitation","Work and Energy","Sound","Light",
+ "Human Eye","Electricity","Magnetism","Matter","Atoms and Molecules",
+ "Chemical Reactions","Acids Bases and Salts","Metals and Non-Metals",
+ "Carbon Compounds","Periodic Table","Environment","Diseases and Health"
+ ],
+ "General Awareness":[
+ "Ancient History","Medieval History","Modern History",
+ "Freedom Movement","Indian Constitution","Fundamental Rights",
+ "Parliament","Indian Geography","World Geography","Rivers and Dams",
+ "Indian Economy","Government Schemes","Awards","Sports",
+ "Books and Authors","Art and Culture","National Parks",
+ "Science and Technology","Defence","Important Days",
+ "International Organisations","Computer Awareness","Static GK",
+ "Current Affairs"
+ ]
+};
+
+const days=[];
+for(let d=1;d<=90;d++){
+ days.push({
+  day:d,
+  phase:d<=30?"Foundation":d<=60?"Practice":"Revision",
+  topics:Object.entries(syllabus).map(([subject,list],i)=>
+   subject+": "+list[(d*3+i*5-3)%list.length]
+  )
+ });
+}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>
+  b.classList.toggle("active",b.dataset.page===id)
+ );
+ if(id==="course")renderDays();
+ if(id==="dashboard")updateDashboard();
+ if(id==="progress")updateProgress();
+}
+document.querySelectorAll("nav button").forEach(b=>{
+ b.onclick=()=>showPage(b.dataset.page);
+});
+
+function renderRoutine(){
+ const list=[
+ ["Mathematics","60 minutes"],
+ ["Reasoning","60 minutes"],
+ ["General Science","90 minutes"],
+ ["General Awareness","45 minutes"],
+ ["Mixed practice","60 minutes"],
+ ["Revision and error notebook","45 minutes"]
+ ];
+ document.getElementById("routine").innerHTML=list.map(x=>
+ `<div class="day"><b>${x[0]}</b><span class="tag">${x[1]}</span></div>`
+ ).join("");
+}
+
+function updateDashboard(){
+ const attempts=state.attempted;
+ const accuracy=attempts?Math.round(state.correct/attempts*100):0;
+ document.getElementById("dDays").textContent=state.completed.length;
+ document.getElementById("dAttempt").textContent=attempts;
+ document.getElementById("dAccuracy").textContent=accuracy+"%";
+
+ let day=+document.getElementById("studyDay").value || 1;
+ let counts=state.daily[day] || {};
+ let total=Object.values(counts).reduce((a,b)=>a+b,0);
+ document.getElementById("dToday").textContent=total+"/1200";
+
+ document.getElementById("courseBar").style.width=
+ (state.completed.length/90*100)+"%";
+ document.getElementById("courseText").textContent=
+ state.completed.length+" / 90 days completed";
+
+ let next=days.find(x=>!state.completed.includes(x.day));
+ document.getElementById("nextDay").textContent=next?
+ "Recommended next: Day "+next.day+" — "+next.topics.join(" • "):
+ "All 90 days marked completed.";
+}
+
+function updateProgress(){
+ let accuracy=state.attempted?
+ Math.round(state.correct/state.attempted*100):0;
+ document.getElementById("pDays").textContent=state.completed.length;
+ document.getElementById("pAttempt").textContent=state.attempted;
+ document.getElementById("pCorrect").textContent=state.correct;
+ document.getElementById("pAccuracy").textContent=accuracy+"%";
+}
+
+function renderDays(){
+ let search=(document.getElementById("searchDay").value||"").toLowerCase();
+ let phase=document.getElementById("phase").value;
+ document.getElementById("days").innerHTML=days.filter(d=>
+  (phase==="All"||phase===d.phase) &&
+  (`${d.day} ${d.topics.join(" ")}`.toLowerCase().includes(search))
+ ).map(d=>`
+ <div class="day">
+  <div><b>Day ${d.day} — ${d.phase}</b>
+  <small>${d.topics.join(" | ")}</small></div>
+  <button class="secondary" onclick="openDay(${d.day})">Open</button>
+ </div>`).join("");
+}
+
+function openDay(n){
+ currentDay=n;
+ let d=days[n-1];
+ document.getElementById("dayDetails").classList.remove("hidden");
+ document.getElementById("dayHeading").textContent=
+ "Day "+n+" — "+d.phase;
+ document.getElementById("dayTopics").textContent=d.topics.join(" • ");
+ const tasks=[
+ "Mathematics — 60 minutes",
+ "Reasoning — 60 minutes",
+ "General Science — 90 minutes",
+ "General Awareness — 45 minutes",
+ "Mixed practice — 60 minutes",
+ "Revision — 45 minutes"
+ ];
+ document.getElementById("dayChecklist").innerHTML=tasks.map((t,i)=>{
+  let key=n+"_"+i;
+  return `<div class="day"><label>${t}</label>
+  <input type="checkbox" ${state.tasks[key]?"checked":""}
+  onchange="state.tasks['${key}']=this.checked;save()"></div>`;
+ }).join("");
+ document.getElementById("studyDay").value=n;
+ document.getElementById("dayDetails").scrollIntoView({behavior:"smooth"});
+}
+function completeDay(){
+ if(!state.completed.includes(currentDay))state.completed.push(currentDay);
+ save();renderDays();alert("Day completed!");
+}
+
+let currentDay=1;
+for(let d=1;d<=90;d++){
+ document.getElementById("studyDay").add(new Option("Day "+d,d));
+}
+
+/* Deterministic question variation */
+function randomValue(seed,max){
+ let x=Math.sin(seed*127.1+311.7)*43758.5453;
+ return Math.floor((x-Math.floor(x))*max)+1;
+}
+function shuffled(arr,seed){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=randomValue(seed+i,i+1)-1;
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+const scienceFacts=[
+ ["Which organelle is called the powerhouse of the cell?",["Mitochondrion","Nucleus","Ribosome","Vacuole"],0,"Mitochondria produce most of the usable energy in a cell."],
+ ["Which gas is used by plants during photosynthesis?",["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],0,"Plants use carbon dioxide and water to make carbohydrates using light."],
+ ["Which enzyme in saliva begins starch digestion?",["Amylase","Pepsin","Trypsin","Lipase"],0,"Salivary amylase begins starch digestion."],
+ ["Which blood cells mainly carry oxygen?",["Red blood cells","White blood cells","Platelets","Lymphocytes"],0,"Haemoglobin in red blood cells carries oxygen."],
+ ["Which organ filters blood to form urine?",["Kidney","Heart","Lung","Stomach"],0,"The kidneys filter blood and form urine."],
+ ["What is the SI unit of force?",["Newton","Joule","Watt","Pascal"],0,"Force is measured in newtons."],
+ ["What is the SI unit of work?",["Joule","Newton","Watt","Ampere"],0,"Work and energy are measured in joules."],
+ ["What is the SI unit of electric current?",["Ampere","Volt","Ohm","Watt"],0,"Electric current is measured in amperes."],
+ ["What is the pH of a neutral solution at room temperature?",["7","1","14","0"],0,"A neutral solution has pH 7 at room temperature."],
+ ["Which metal is liquid at ordinary room temperature?",["Mercury","Iron","Copper","Aluminium"],0,"Mercury is liquid at ordinary room temperature."],
+ ["What is the chemical symbol for sodium?",["Na","So","S","N"],0,"Na comes from the Latin name natrium."],
+ ["What is the approximate acceleration due to gravity near Earth?",["9.8 m/s²","3.0 m/s²","1.6 m/s²","15 m/s²"],0,"The approximate value is 9.8 m/s²."],
+ ["Sound cannot travel through which medium?",["Vacuum","Air","Water","Steel"],0,"Sound requires a material medium."],
+ ["Which flower part produces pollen grains?",["Anther","Stigma","Ovary","Sepal"],0,"The anther produces pollen."],
+ ["What is the basic unit of heredity?",["Gene","Tissue","Organ","Cell wall"],0,"Genes are units of heredity made of DNA."],
+ ["Which vitamin is produced in skin with sunlight exposure?",["Vitamin D","Vitamin C","Vitamin B12","Vitamin K"],0,"Sunlight enables vitamin D synthesis in the skin."],
+ ["Which pigment helps plants absorb light?",["Chlorophyll","Haemoglobin","Melanin","Keratin"],0,"Chlorophyll absorbs light energy for photosynthesis."],
+ ["Which gas is released during photosynthesis?",["Oxygen","Carbon dioxide","Nitrogen","Methane"],0,"Oxygen is released during photosynthesis."],
+ ["What is the largest organ of the human body?",["Skin","Liver","Heart","Lung"],0,"The skin is the largest organ."],
+ ["Which part of the cell contains most genetic material?",["Nucleus","Cell membrane","Cytoplasm","Vacuole"],0,"The nucleus contains most of a eukaryotic cell's DNA."]
+];
+
+const gkFacts=[
+ ["Who is popularly known as the Iron Man of India?",["Sardar Vallabhbhai Patel","Mahatma Gandhi","Subhas Chandra Bose","Jawaharlal Nehru"],0,"Sardar Vallabhbhai Patel is popularly known by this title."],
+ ["Who led the Dandi March in 1930?",["Mahatma Gandhi","Bhagat Singh","Bal Gangadhar Tilak","Lala Lajpat Rai"],0,"Mahatma Gandhi led the Salt March in 1930."],
+ ["When did the Constitution of India come into effect?",["26 January 1950","15 August 1947","26 November 1949","2 October 1950"],0,"It came into effect on 26 January 1950."],
+ ["Who is the constitutional head of the Union of India?",["President","Prime Minister","Chief Justice","Speaker"],0,"The President is the constitutional head of the Union."],
+ ["Which is the largest Indian state by area?",["Rajasthan","Uttar Pradesh","Madhya Pradesh","Maharashtra"],0,"Rajasthan is India's largest state by area."],
+ ["What does ISRO stand for?",["Indian Space Research Organisation","International Space Research Office","Indian Satellite Research Office","Institute of Space Research Operations"],0,"ISRO stands for Indian Space Research Organisation."],
+ ["Where is the headquarters of the United Nations?",["New York","Geneva","Paris","Rome"],0,"The United Nations headquarters is in New York City."],
+ ["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing User"],0,"CPU stands for Central Processing Unit."],
+ ["Bharatanatyam is associated with which state?",["Tamil Nadu","Punjab","Assam","Gujarat"],0,"Bharatanatyam is associated with Tamil Nadu."],
+ ["Which national park is famous for the one-horned rhinoceros?",["Kaziranga","Gir","Ranthambore","Periyar"],0,"Kaziranga in Assam is famous for the one-horned rhinoceros."],
+ ["Which is the currency of Japan?",["Yen","Won","Dollar","Rupee"],0,"The currency of Japan is the yen."],
+ ["Who wrote the Indian national anthem?",["Rabindranath Tagore","Bankim Chandra Chatterjee","Sarojini Naidu","Subramania Bharati"],0,"Rabindranath Tagore wrote Jana Gana Mana."],
+ ["Which planet is known as the Red Planet?",["Mars","Venus","Jupiter","Saturn"],0,"Mars appears reddish due to iron oxide on its surface."],
+ ["What is the lower house of India's Parliament called?",["Lok Sabha","Rajya Sabha","Vidhan Parishad","Gram Sabha"],0,"Lok Sabha is the lower house of Parliament."],
+ ["Which river is associated with the Sardar Sarovar Dam?",["Narmada","Ganga","Yamuna","Godavari"],0,"The Sardar Sarovar Dam is built on the Narmada."]
+];
+
+function createQuestion(subject,day,index){
+ let seed=day*1009+index*19;
+ let n=randomValue(seed,90)+5;
+ let m=randomValue(seed+3,20)+2;
+ let p=randomValue(seed+5,40)+5;
+ let topic=syllabus[subject][index%syllabus[subject].length];
+ let q,options,correct,explanation;
+
+ if(subject==="Mathematics"){
+  let type=index%10;
+  if(type===0){
+   let value=n*10;
+   correct=p*value/100;
+   q=`Find ${p}% of ${value}.`;
+   explanation=`${p}/100 × ${value} = ${correct}.`;
+  } else if(type===1){
+   let a=2+randomValue(seed+7,8);
+   let b=3+randomValue(seed+8,9);
+   let unit=2+randomValue(seed+9,9);
+   let total=(a+b)*unit;
+   correct=a*unit;
+   q=`The ratio is ${a}:${b} and the total is ${total}. Find the first share.`;
+   explanation=`Total parts = ${a+b}. One part = ${unit}. First share = ${correct}.`;
+  } else if(type===2){
+   correct=n+2;
+   q=`Find the average of ${n}, ${n+2} and ${n+4}.`;
+   explanation=`Average = (${n}+${n+2}+${n+4}) ÷ 3 = ${correct}.`;
+  } else if(type===3){
+   let cp=n*10;
+   let rate=5*(1+randomValue(seed+2,8));
+   correct=cp*(100+rate)/100;
+   q=`An article costs ₹${cp} and earns ${rate}% profit. Find its selling price.`;
+   explanation=`SP = CP × (100 + profit%)/100 = ₹${correct}.`;
+  } else if(type===4){
+   let principal=n*100;
+   let rate=2+randomValue(seed+1,10);
+   let time=1+randomValue(seed+2,4);
+   correct=principal*rate*time/100;
+   q=`Find simple interest on ₹${principal} at ${rate}% for ${time} year(s).`;
+   explanation=`SI = P × R × T / 100 = ₹${correct}.`;
+  } else if(type===5){
+   let speed=20+5*randomValue(seed+4,15);
+   let time=1+randomValue(seed+5,5);
+   correct=speed*time;
+   q=`A vehicle travels at ${speed} km/h for ${time} hours. Find the distance.`;
+   explanation=`Distance = speed × time = ${correct} km.`;
+  } else if(type===6){
+   let workDays=2+randomValue(seed+6,18);
+   correct=`1/${workDays}`;
+   q=`A person completes a job in ${workDays} days. What fraction of the work is completed in one day?`;
+   options=[correct,`${workDays}/1`,`1/${workDays+1}`,`1/${workDays-1}`];
+   explanation=`One-day work = 1/${workDays}.`;
+  } else if(type===7){
+   let side=2+randomValue(seed+7,20);
+   correct=side*side;
+   q=`Find the area of a square with side ${side} cm.`;
+   explanation=`Area = side² = ${correct} cm².`;
+  } else if(type===8){
+   let l=5+randomValue(seed+8,20);
+   let b=2+randomValue(seed+9,10);
+   correct=l*b;
+   q=`Find the area of a rectangle with length ${l} cm and breadth ${b} cm.`;
+   explanation=`Area = length × breadth = ${correct} cm².`;
+  } else {
+   correct=n+5;
+   q=`A number is ${n}. What is the number after adding 5?`;
+   explanation=`${n} + 5 = ${correct}.`;
+  }
+  if(!options){
+   options=[
+    String(correct),
+    String(correct+Math.max(1,m)),
+    String(Math.max(0,correct-Math.max(1,p%9))),
+    String(correct+Math.max(2,n%9))
+   ];
+  }
+ } else if(subject==="Reasoning"){
+  let type=index%6;
+  if(type===0){
+   let step=2+randomValue(seed+1,9);
+   correct=n+step*4;
+   q=`Find the next number: ${n}, ${n+step}, ${n+step*2}, ${n+step*3}, ?`;
+   explanation=`Each term increases by ${step}. Next = ${correct}.`;
+  } else if(type===1){
+   let position=1+randomValue(seed+2,25);
+   correct=String.fromCharCode(64+position);
+   q=`If A=1, B=2 ... Z=26, which letter is at position ${position}?`;
+   options=[correct,String.fromCharCode(64+Math.min(26,position+1)),String.fromCharCode(64+Math.max(1,position-1)),"Z"];
+   explanation=`Position ${position} corresponds to ${correct}.`;
+  } else if(type===2){
+   let shift=1+randomValue(seed+3,4);
+   let letter=String.fromCharCode(65+randomValue(seed+4,20));
+   correct=String.fromCharCode(letter.charCodeAt(0)+shift);
+   q=`If each letter moves ${shift} places forward, how is ${letter} coded?`;
+   options=[correct,letter,String.fromCharCode(letter.charCodeAt(0)-shift),"Z"];
+   explanation=`Move forward ${shift} places: ${letter} → ${correct}.`;
+  } else if(type===3){
+   let dirs=["North","South","East","West"];
+   let dir=dirs[index%4];
+   correct={North:"South",South:"North",East:"West",West:"East"}[dir];
+   q=`A person faces ${dir} and turns 180°. Which direction do they face?`;
+   options=[correct,dir,"North","East"];
+   explanation=`A 180° turn means the opposite direction: ${correct}.`;
+  } else if(type===4){
+   correct=(n+3)*2;
+   q=`Complete the analogy: ${n} : ${n*2} :: ${n+3} : ?`;
+   explanation=`The relationship is multiplication by 2. Answer = ${correct}.`;
+  } else {
+   correct=n*2+1;
+   q=`Which number is different: ${n*2}, ${n*2+2}, ${n*2+4}, ${n*2+1}?`;
+   options=[String(n*2),String(n*2+2),String(n*2+4),String(n*2+1)];
+   explanation="Three options are even. The odd number is different.";
+  }
+  if(!options){
+   options=[String(correct),String(correct+1),String(Math.max(1,correct-1)),String(correct+2)];
+  }
+ } else {
+  let facts=subject==="General Science"?scienceFacts:gkFacts;
+  let fact=facts[index%facts.length];
+  q=fact[0];
+  options=[...fact[1]];
+  correct=fact[2];
+  explanation=fact[3];
+ }
+
+ let shuffledOptions=shuffled(options,seed+77);
+ let answerIndex=shuffledOptions.indexOf(String(correct));
+ if(answerIndex<0)answerIndex=shuffledOptions.indexOf(options[correct]);
+ if(answerIndex<0 && subject!=="General Science" && subject!=="General Awareness"){
+  answerIndex=0;
+ }
+ if(subject==="General Science"||subject==="General Awareness"){
+  answerIndex=shuffledOptions.indexOf(options[fact[2]]);
+ }
+ return {
+  subject,topic,question:q,
+  options:shuffledOptions,
+  answer:answerIndex,
+  explanation
+ };
+}
+
+/* Daily question generation and tracking */
+let session=[],sessionIndex=0,sessionScore=0,answered=false;
+function getDone(day,subject){
+ return (state.daily[day]||{})[subject]||0;
+}
+function startPractice(){
+ let day=+document.getElementById("studyDay").value;
+ let selected=document.getElementById("subject").value;
+ let batch=+document.getElementById("batch").value;
+ let subjects=selected==="All Subjects"?Object.keys(syllabus):[selected];
+ let pool=[];
+
+ subjects.forEach(subject=>{
+  let start=getDone(day,subject);
+  for(let i=start;i<300;i++){
+   pool.push(createQuestion(subject,day,i));
+  }
+ });
+
+ if(!pool.length){
+  alert("You have completed all 300 questions for this subject and day.");
+  return;
+ }
+
+ let target=batch;
+ if(selected==="All Subjects"&&batch===1200)target=1200;
+ else if(selected!=="All Subjects"&&batch===1200)target=300;
+
+ session=pool.slice(0,target);
+ sessionIndex=0;
+ sessionScore=0;
+
+ document.getElementById("quiz").classList.remove("hidden");
+ document.getElementById("quizResult").classList.add("hidden");
+ showQuestion();
+ updateDailyCounts();
+}
+function showQuestion(){
+ let q=session[sessionIndex];
+ answered=false;
+ document.getElementById("qSubject").textContent=q.subject+" • "+q.topic;
+ document.getElementById("qNumber").textContent=
+ (sessionIndex+1)+" / "+session.length;
+ document.getElementById("qText").textContent=q.question;
+ document.getElementById("qExplanation").innerHTML="";
+ document.getElementById("nextQuestion").disabled=true;
+ document.getElementById("qOptions").innerHTML=q.options.map((option,i)=>
+ `<button class="option" onclick="answerQuestion(${i})">${"ABCD"[i]}. ${option}</button>`
+ ).join("");
+}
+function answerQuestion(i){
+ if(answered)return;
+ answered=true;
+ let q=session[sessionIndex];
+ let buttons=[...document.querySelectorAll("#qOptions button")];
+ buttons.forEach((b,j)=>{
+  if(j===q.answer)b.classList.add("correct");
+  else if(j===i)b.classList.add("wrong");
+  b.disabled=true;
+ });
+ state.attempted++;
+ if(i===q.answer){
+  state.correct++;
+  sessionScore++;
+ }else{
+  state.wrong++;
+ }
+ let day=+document.getElementById("studyDay").value;
+ state.daily[day]=state.daily[day]||{};
+ state.daily[day][q.subject]=(state.daily[day][q.subject]||0)+1;
+
+ document.getElementById("qExplanation").innerHTML=
+ `<div class="explanation"><b>${i===q.answer?"Correct!":"Incorrect."}</b><br>
+ Correct answer: ${q.options[q.answer]}<br>${q.explanation}</div>`;
+ document.getElementById("nextQuestion").disabled=false;
+ save();
+ updateDailyCounts();
+}
+function skipQuestion(){
+ if(!answered){
+  state.skipped++;
+  save();
+ }
+ advanceQuestion();
+}
+function nextQuestion(){advanceQuestion()}
+function advanceQuestion(){
+ if(sessionIndex<session.length-1){
+  sessionIndex++;
+  showQuestion();
+ }else{
+  document.getElementById("quiz").classList.add("hidden");
+  let result=document.getElementById("quizResult");
+  result.classList.remove("hidden");
+  result.innerHTML=`<h2>Practice session complete!</h2>
+  <p>Correct answers: ${sessionScore} / ${session.length}</p>
+  <p>Session accuracy: ${Math.round(sessionScore/session.length*100)}%</p>
+  <button onclick="startPractice()">Start next session</button>`;
+ }
+ updateDashboard();
+}
+function updateDailyCounts(){
+ let day=+document.getElementById("studyDay").value;
+ let c=state.daily[day]||{};
+ document.getElementById("dailyCounts").innerHTML=
+ `Day ${day} progress: Maths ${c["Mathematics"]||0}/300 ·
+ Reasoning ${c["Reasoning"]||0}/300 ·
+ Science ${c["General Science"]||0}/300 ·
+ GA ${c["General Awareness"]||0}/300`;
+}
+
+/* Mock test */
+let mock=[],mockAnswers={},mockIndex=0,mockTimer=null,seconds=5400;
+function startMock(){
+ let subs=Object.keys(syllabus);
+ mock=[];
+ for(let i=0;i<100;i++){
+  let subject=i<25?subs[0]:i<55?subs[1]:i<80?subs[2]:subs[3];
+  mock.push(createQuestion(subject,1,i*13));
+ }
+ mockAnswers={};
+ mockIndex=0;
+ seconds=5400;
+ document.getElementById("mockBox").classList.remove("hidden");
+ document.getElementById("mockResult").classList.add("hidden");
+ clearInterval(mockTimer);
+ renderMock();
+ mockTimer=setInterval(()=>{
+  seconds--;
+  document.getElementById("clock").textContent=
+  Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+  if(seconds<=0)submitMock();
+ },1000);
+}
+function renderMock(){
+ let q=mock[mockIndex];
+ document.getElementById("mockNumber").textContent=
+ "Question "+(mockIndex+1)+"/100";
+ document.getElementById("mockText").textContent=q.question;
+ document.getElementById("mockOptions").innerHTML=q.options.map((o,i)=>
+ `<button class="option ${mockAnswers[mockIndex]===i?"correct":""}"
+ onclick="mockAnswers[mockIndex]=${i};renderMock()">${"ABCD"[i]}. ${o}</button>`
+ ).join("");
+}
+function moveMock(n){
+ mockIndex=Math.max(0,Math.min(99,mockIndex+n));
+ renderMock();
+}
+function submitMock(){
+ if(!mock.length)return;
+ clearInterval(mockTimer);
+ let correct=0,wrong=0,unanswered=0;
+ mock.forEach((q,i)=>{
+  if(mockAnswers[i]===undefined)unanswered++;
+  else if(mockAnswers[i]===q.answer)correct++;
+  else wrong++;
+ });
+ let marks=correct-wrong/3;
+ state.attempted+=correct+wrong;
+ state.correct+=correct;
+ state.wrong+=wrong;
+ state.mocks.push({
+  date:new Date().toISOString(),
+  correct,wrong,unanswered,marks
+ });
+ save();
+ document.getElementById("mockBox").classList.add("hidden");
+ let r=document.getElementById("mockResult");
+ r.classList.remove("hidden");
+ r.innerHTML=`<h2>Mock Test Result</h2>
+ <div class="grid">
+ <div class="stat"><strong>${correct}</strong>Correct</div>
+ <div class="stat"><strong>${wrong}</strong>Wrong</div>
+ <div class="stat"><strong>${unanswered}</strong>Unanswered</div>
+ <div class="stat"><strong>${marks.toFixed(2)}</strong>Marks</div>
+ </div>`;
+ mock=[];
+}
+
+/* Backup and restore */
+function exportBackup(){
+ let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ let a=document.createElement("a");
+ let url=URL.createObjectURL(blob);
+ a.href=url;
+ a.download="RRB-Group-D-progress.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+function importBackup(){
+ let file=document.getElementById("backupFile").files[0];
+ if(!file){alert("Choose a backup file first.");return}
+ let reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   let d=JSON.parse(reader.result);
+   if(!Array.isArray(d.completed)||typeof d.attempted!=="number")throw Error();
+   state=d;
+   save();
+   renderDays();
+   alert("Backup restored successfully.");
+  }catch(e){alert("Invalid backup file.");}
+ };
+ reader.readAsText(file);
+}
+function resetProgress(){
+ if(!confirm("Delete all saved progress?"))return;
+ state=freshState();
+ save();
+ renderDays();
+ alert("Progress reset.");
+}
+
+renderRoutine();
+renderDays();
+updateDashboard();
+updateProgress();
+updateDailyCounts();
+</script>
+</body>
+</html>
