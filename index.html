@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RRB Group D - 90 Day Preparation</title>
+<style>
+:root{
+ --bg:#0b1020;--panel:#151d32;--panel2:#1d2942;
+ --text:#f4f6ff;--muted:#9eabc4;--accent:#65d6ad;
+ --blue:#73a9ff;--red:#ff7777;--border:#2b3957;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif}
+header{padding:20px;background:#111a2d;border-bottom:1px solid var(--border)}
+header h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--muted);margin:0;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;
+ background:#111a2d;position:sticky;top:0;z-index:5}
+button,select{border:1px solid var(--border);background:var(--panel2);
+ color:var(--text);padding:11px 14px;border-radius:10px;font-size:14px}
+button{cursor:pointer}
+button.active,.primary{background:var(--accent);color:#08150f;border-color:var(--accent);font-weight:bold}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:850px;margin:auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:17px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 13px}
+h3{font-size:16px}
+.small{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel2);padding:14px;border-radius:12px}
+.stat strong{display:block;font-size:23px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#27334b;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress div{height:100%;background:var(--accent);width:0}
+.option{display:block;width:100%;text-align:left;margin:9px 0;
+ background:#202c45;border:1px solid var(--border);padding:14px;
+ border-radius:10px}
+.option.selected{border-color:var(--blue)}
+.option.right{border-color:var(--accent);background:#153c35}
+.option.wrong{border-color:var(--red);background:#40242e}
+#solution{display:none;background:#102d2a;border:1px solid #286b5a;
+ padding:15px;border-radius:12px;margin-top:15px;line-height:1.6}
+#solution.show{display:block}
+#feedback{font-weight:bold;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+select{width:100%;margin:5px 0 12px}
+.hidden{display:none!important}
+.tag{display:inline-block;padding:5px 9px;border-radius:7px;
+ background:#293954;color:#cbdcff;font-size:12px;margin:3px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>RRB Group D Preparation</h1>
+<p>90-Day Complete Study System | Questions • Answers • Solutions</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Dashboard</button>
+<button onclick="showPage('practice',this)">Practice</button>
+<button onclick="showPage('revision',this)">Revision</button>
+<button onclick="showPage('progress',this)">Progress</button>
+</nav>
+
+<main>
+<section id="home">
+<div class="panel">
+<h2>Your Daily Target</h2>
+<div class="stats">
+<div class="stat"><strong>1,200</strong><span>Questions / day</span></div>
+<div class="stat"><strong>300</strong><span>Maths</span></div>
+<div class="stat"><strong>300</strong><span>Reasoning</span></div>
+<div class="stat"><strong>300</strong><span>Science + GK each</span></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Start Preparation</h2>
+<label class="small">Select study day</label>
+<select id="homeDay"></select>
+<button class="primary" style="width:100%" onclick="startPractice()">Start Daily Practice</button>
+<p class="small">Each subject has 300 questions for the selected day.</p>
+</div>
+
+<div class="panel">
+<h2>Today's Progress</h2>
+<div class="stats">
+<div class="stat"><strong id="homeDone">0</strong><span>Attempted</span></div>
+<div class="stat"><strong id="homeCorrect">0</strong><span>Correct</span></div>
+<div class="stat"><strong id="homeWrong">0</strong><span>Wrong</span></div>
+<div class="stat"><strong id="homePercent">0%</strong><span>Accuracy</span></div>
+</div>
+<div class="progress"><div id="homeBar"></div></div>
+</div>
+
+<div class="panel">
+<h2>Daily Subject Distribution</h2>
+<p>Mathematics <span class="tag">300 questions</span></p>
+<p>General Intelligence & Reasoning <span class="tag">300 questions</span></p>
+<p>General Science <span class="tag">300 questions</span></p>
+<p>General Awareness <span class="tag">300 questions</span></p>
+</div>
+</section>
+
+<section id="practice" class="hidden">
+<div class="panel">
+<h2>Practice Questions</h2>
+<div class="row">
+<div><label class="small">Day</label><select id="daySelect"></select></div>
+<div><label class="small">Subject</label>
+<select id="subjectSelect">
+<option value="math">Mathematics</option>
+<option value="reason">Reasoning</option>
+<option value="science">General Science</option>
+<option value="gk">General Awareness</option>
+</select></div>
+</div>
+<div class="row">
+<div><label class="small">Question number</label><input id="questionNumber" type="number" min="1" max="300" value="1" style="width:100%;padding:10px;background:#202c45;color:white;border:1px solid #2b3957;border-radius:9px"></div>
+<div><label class="small">Practice mode</label>
+<select id="mode">
+<option value="learn">Learn Mode (show solution)</option>
+<option value="test">Test Mode (reveal after answer)</option>
+</select></div>
+</div>
+<button class="primary" style="width:100%" onclick="loadQuestion()">Load Question</button>
+</div>
+
+<div class="panel">
+<div class="row">
+<span class="tag" id="subjectTag">Mathematics</span>
+<span class="tag" id="dayTag">Day 1</span>
+<span class="tag" id="numberTag">Question 1/300</span>
+</div>
+<div class="progress"><div id="questionBar"></div></div>
+<h2 id="questionText">Choose a subject and load a question.</h2>
+<div id="options"></div>
+<div id="feedback"></div>
+<div id="solution">
+<h3>Correct Answer & Simple Solution</h3>
+<div id="answerText"></div>
+<div id="explanation"></div>
+</div>
+<div class="row" style="margin-top:15px">
+<button onclick="previousQuestion()">Previous</button>
+<button onclick="bookmarkQuestion()">☆ Bookmark</button>
+<button class="primary" onclick="nextQuestion()">Next Question →</button>
+</div>
+</div>
+</section>
+
+<section id="revision" class="hidden">
+<div class="panel">
+<h2>Revision Centre</h2>
+<p>Revise questions you answered incorrectly or bookmarked.</p>
+<div class="stats">
+<div class="stat"><strong id="wrongCount">0</strong><span>Wrong answers</span></div>
+<div class="stat"><strong id="bookmarkCount">0</strong><span>Bookmarked</span></div>
+</div>
+<button class="primary" style="width:100%;margin-top:12px" onclick="showRevision('wrong')">Revise Wrong Questions</button>
+<button style="width:100%;margin-top:8px" onclick="showRevision('bookmarks')">Revise Bookmarked Questions</button>
+<div id="revisionList" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section id="progress" class="hidden">
+<div class="panel">
+<h2>Overall Progress</h2>
+<div class="stats">
+<div class="stat"><strong id="totalAttempted">0</strong><span>Total attempted</span></div>
+<div class="stat"><strong id="totalCorrect">0</strong><span>Total correct</span></div>
+<div class="stat"><strong id="totalWrong">0</strong><span>Total wrong</span></div>
+<div class="stat"><strong id="totalAccuracy">0%</strong><span>Accuracy</span></div>
+</div>
+<div id="subjectProgress"></div>
+</div>
+<div class="panel">
+<h2>Backup Your Progress</h2>
+<button class="primary" onclick="exportData()">Export Backup</button>
+<input type="file" id="importFile" accept=".json" onchange="importData(event)">
+<button onclick="document.getElementById('importFile').click()">Import Backup</button>
+<p class="small">Your progress is stored locally in this browser. Export a backup before changing devices or clearing browser data.</p>
+</div>
+</section>
+</main>
+<footer>RRB Group D Study Companion | Keep learning every day.</footer>
+
+<script>
+const SUBJECTS={
+ math:"Mathematics",
+ reason:"Reasoning",
+ science:"General Science",
+ gk:"General Awareness"
+};
+
+const facts={
+science:[
+["What is the chemical formula of water?","H₂O","Water contains two hydrogen atoms and one oxygen atom."],
+["Which gas is essential for human respiration?","Oxygen","Oxygen is used by cells during aerobic respiration to release energy."],
+["What is the SI unit of force?","Newton","Force is measured in newtons. One newton produces an acceleration of 1 m/s² in a 1 kg mass."],
+["Which organ pumps blood in the human body?","Heart","The heart pumps blood through the circulatory system."],
+["What is the powerhouse of the cell?","Mitochondria","Mitochondria produce most of the usable energy in a cell in the form of ATP."],
+["Which vitamin is produced in skin in sunlight?","Vitamin D","Sunlight helps the skin produce vitamin D, which supports calcium absorption."],
+["What is the pH of pure water at room temperature approximately?","7","A pH of 7 is neutral at around 25°C."],
+["Which planet is known as the Red Planet?","Mars","Iron minerals on the Martian surface give it a reddish appearance."],
+["What is the boiling point of water at standard atmospheric pressure?","100°C","At standard atmospheric pressure, water boils at 100°C."],
+["Which part of a plant absorbs water from soil?","Roots","Root hairs increase surface area and absorb water and minerals."],
+["Which blood cells help fight infection?","White blood cells","White blood cells are part of the immune system."],
+["What is the basic unit of life?","Cell","All living organisms are made of one or more cells."],
+["Which metal is liquid at room temperature?","Mercury","Mercury is a metal that remains liquid at ordinary room temperature."],
+["Which gas do plants absorb during photosynthesis?","Carbon dioxide","Plants use carbon dioxide and water to make glucose during photosynthesis."],
+["What is the SI unit of electric current?","Ampere","Electric current is measured in amperes."],
+["Which lens is used to correct myopia?","Concave lens","A concave lens diverges incoming light and helps focus the image on the retina."],
+["Which acid is present in lemon?","Citric acid","Lemons and other citrus fruits contain citric acid."],
+["How many chambers are there in the human heart?","Four","The human heart has two atria and two ventricles."],
+["Which part of the eye controls the amount of light entering?","Iris","The iris adjusts pupil size to regulate incoming light."],
+["Which force pulls objects towards Earth?","Gravity","Earth's gravitational attraction pulls objects towards its centre."]
+],
+gk:[
+["What is the capital of India?","New Delhi","New Delhi is the capital of India and the seat of the Union Government."],
+["What is the national animal of India?","Bengal Tiger","The Bengal tiger is India's national animal."],
+["Who is known as the Father of the Indian Constitution?","Dr. B. R. Ambedkar","Dr. Ambedkar chaired the Constitution's Drafting Committee."],
+["When did the Constitution of India come into effect?","26 January 1950","India celebrates Republic Day on 26 January to mark this date."],
+["What is the national anthem of India?","Jana Gana Mana","Rabindranath Tagore wrote the song that became India's national anthem."],
+["Which is the largest Indian state by area?","Rajasthan","Rajasthan is India's largest state by geographical area."],
+["Which is the smallest Indian state by area?","Goa","Goa is the smallest state by area."],
+["Who was the first President of India?","Dr. Rajendra Prasad","He served as India's first President."],
+["Where is the headquarters of the RBI?","Mumbai","The Reserve Bank of India has its headquarters in Mumbai."],
+["Which is the highest civilian award in India?","Bharat Ratna","Bharat Ratna is India's highest civilian award."],
+["Who wrote India's national song Vande Mataram?","Bankim Chandra Chatterjee","Vande Mataram appears in his novel Anandamath."],
+["Which river is often called the Ganga of the South?","Godavari","The Godavari is sometimes called the Dakshin Ganga."],
+["Where is the Gateway of India located?","Mumbai","The Gateway of India is a monument on the Mumbai waterfront."],
+["Which institution conducts the Indian Census?","Office of the Registrar General and Census Commissioner","The Census organisation functions under the Ministry of Home Affairs."],
+["What is the currency of Japan?","Yen","The Japanese yen is the official currency of Japan."],
+["Which is the largest ocean in the world?","Pacific Ocean","The Pacific is the world's largest and deepest ocean."],
+["Who was the first Prime Minister of India?","Jawaharlal Nehru","He became India's first Prime Minister after independence."],
+["Which Indian state is famous for the Hornbill Festival?","Nagaland","The Hornbill Festival celebrates the culture of Nagaland's tribes."],
+["Where is the ISRO headquarters?","Bengaluru","The Indian Space Research Organisation is headquartered in Bengaluru."],
+["Which day is celebrated as Constitution Day in India?","26 November","Constitution Day marks the adoption of the Constitution on 26 November 1949."]
+]
+};
+
+function hash(n){return Math.abs(Math.sin(n*12.9898+78.233)*43758.5453)%1}
+function rand(n,max){return Math.floor(hash(n)*max)}
+function shuffle(a,seed){
+ let b=[...a];
+ for(let i=b.length-1;i>0;i--){
+ let j=Math.floor(hash(seed+i)* (i+1));
+ [b[i],b[j]]=[b[j],b[i]];
+ }
+ return b;
+}
+function makeOptions(answer,seed){
+ let a=[String(answer)];
+ let numeric=Number(answer);
+ if(Number.isFinite(numeric)&&String(answer).trim()!==""){
+ let step=Math.max(1,Math.ceil(Math.abs(numeric)*.15));
+ for(let i=1;i<=3;i++){
+ let v=numeric+(i%2===0?1:-1)*step*i;
+ if(!a.includes(String(v)))a.push(String(v));
+ }
+ }else{
+ let distractors=["None of these","All of these","Cannot be determined"];
+ distractors.forEach(x=>{if(a.length<4&&!a.includes(x))a.push(x)});
+ }
+ let count=1;
+ while(a.length<4){a.push("Option "+(++count))}
+ return shuffle(a,seed);
+}
+function question(day,sub,num){
+ let seed=day*10000+Object.keys(SUBJECTS).indexOf(sub)*1000+num;
+ let q="",answer="",solution="",options=[];
+ if(sub==="math"){
+ let type=num%8;
+ if(type===0){
+ let a=10+rand(seed,90),b=2+rand(seed+1,20);
+ answer=a+b;q=`What is ${a} + ${b}?`;
+ solution=`Step 1: Write the numbers: ${a} + ${b}.<br>Step 2: Add them.<br>Step 3: ${a} + ${b} = ${answer}.`;
+ }else if(type===1){
+ let a=20+rand(seed,80),b=2+rand(seed+1,15);
+ answer=a-b;q=`Calculate: ${a} − ${b}.`;
+ solution=`Subtract ${b} from ${a}.<br>${a} − ${b} = ${answer}.`;
+ }else if(type===2){
+ let a=2+rand(seed,20),b=2+rand(seed+1,15);
+ answer=a*b;q=`Calculate ${a} × ${b}.`;
+ solution=`Multiplication means repeated addition.<br>${a} × ${b} = ${answer}.`;
+ }else if(type===3){
+ let b=2+rand(seed,15),a=b*(2+rand(seed+1,15));
+ answer=a/b;q=`Calculate ${a} ÷ ${b}.`;
+ solution=`Division: ${a} ÷ ${b} = ${answer}.`;
+ }else if(type===4){
+ let a=100+rand(seed,900),p=5+rand(seed+1,45);
+ answer=a*p/100;q=`Find ${p}% of ${a}.`;
+ solution=`Formula: Percentage = (Number × Rate) ÷ 100.<br>= (${a} × ${p}) ÷ 100<br>= ${answer}.`;
+ }else if(type===5){
+ let a=5+rand(seed,25),b=2+rand(seed+1,12);
+ answer=a*b;q=`A book costs ₹${a}. What is the cost of ${b} books?`;
+ solution=`Cost of one book = ₹${a}.<br>Cost of ${b} books = ${a} × ${b} = ₹${answer}.`;
+ }else if(type===6){
+ let a=10+rand(seed,50),b=10+rand(seed+1,50);
+ answer=(a+b)/2;q=`Find the average of ${a} and ${b}.`;
+ solution=`Average = Sum of values ÷ Number of values.<br>= (${a} + ${b}) ÷ 2<br>= ${answer}.`;
+ }else{
+ let a=2+rand(seed,20),b=2+rand(seed+1,15);
+ answer=a*b;q=`A person completes ${a} units of work per day. How many units in ${b} days?`;
+ solution=`Daily work = ${a} units.<br>Total work = Daily work × Days.<br>= ${a} × ${b} = ${answer} units.`;
+ }
+ options=makeOptions(answer,seed);
+ }else if(sub==="reason"){
+ let type=num%6;
+ if(type===0){
+ let a=2+rand(seed,30),d=2+rand(seed+1,10);
+ let seq=[a,a+d,a+2*d,a+3*d];
+ answer=a+4*d;
+ q=`Find the next number: ${seq.join(", ")}, ?`;
+ solution=`Check the difference: ${d} each time.<br>${seq[3]} + ${d} = ${answer}.`;
+ }else if(type===1){
+ let a=1+rand(seed,20);
+ answer=a*2;
+ q=`If 1 → 2, 2 → 4, 3 → 6, then ${a} → ?`;
+ solution=`Each number is multiplied by 2.<br>${a} × 2 = ${answer}.`;
+ }else if(type===2){
+ let words=["CAT","DOG","BAT","SUN","PEN","CUP"];
+ let w=words[rand(seed,words.length)];
+ answer=w.split("").reverse().join("");
+ q=`If the letters of ${w} are reversed, what do you get?`;
+ solution=`Read the letters from right to left.<br>${w} becomes ${answer}.`;
+ }else if(type===3){
+ let a=rand(seed,20)+5;
+ answer=a+10;
+ q=`Ravi is ${a} years old. His brother is 10 years older. How old is his brother?`;
+ solution=`Brother's age = Ravi's age + 10.<br>${a} + 10 = ${answer} years.`;
+ }else if(type===4){
+ let a=rand(seed,10)+2;
+ answer=a*3;
+ q=`Complete the pattern: ${a}, ${a*2}, ?, ${a*4}.`;
+ solution=`The pattern increases by ${a} each time.<br>${a*2} + ${a} = ${answer}.`;
+ }else{
+ let a=rand(seed,20)+5;
+ answer=a-3;
+ q=`A person faces north and turns 180°. Which direction does the person face?`;
+ answer="South";
+ solution=`A 180° turn means a complete opposite direction.<br>Opposite of North is South.`;
+ }
+ options=makeOptions(answer,seed);
+ }else{
+ let bank=sub==="science"?facts.science:facts.gk;
+ let item=bank[(num-1)%bank.length];
+ q=item[0];answer=item[1];solution=item[2];
+ let distractors=bank.filter(x=>x[1]!==answer).map(x=>x[1]);
+ options=shuffle([answer,...shuffle(distractors,seed).slice(0,3)],seed);
+ }
+ return {day,sub,num,q,answer:String(answer),solution,options};
+}
+
+let data=JSON.parse(localStorage.getItem("rrb90data")||'{"attempts":{},"wrong":[],"bookmarks":[],"correct":0,"incorrect":0}');
+let current=null,selected=null,revisionMode=null;
+
+function save(){localStorage.setItem("rrb90data",JSON.stringify(data));updateDashboard()}
+function key(q){return `${q.day}-${q.sub}-${q.num}`}
+function attemptKey(q){return key(q)}
+function showPage(page,btn){
+ document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(page==="revision")updateRevision();
+ if(page==="progress")updateProgress();
+}
+function fillDays(){
+ ["homeDay","daySelect"].forEach(id=>{
+ let s=document.getElementById(id);
+ for(let i=1;i<=90;i++){
+ let o=document.createElement("option");o.value=i;o.textContent="Day "+i;s.appendChild(o);
+ }
+ });
+}
+function startPractice(){
+ let day=Number(document.getElementById("homeDay").value);
+ document.getElementById("daySelect").value=day;
+ document.getElementById("subjectSelect").value="math";
+ document.getElementById("questionNumber").value=1;
+ showPage("practice",document.querySelectorAll("nav button")[1]);
+ loadQuestion();
+}
+function loadQuestion(){
+ let day=Number(document.getElementById("daySelect").value);
+ let sub=document.getElementById("subjectSelect").value;
+ let num=Math.max(1,Math.min(300,Number(document.getElementById("questionNumber").value)||1));
+ document.getElementById("questionNumber").value=num;
+ current=question(day,sub,num);selected=null;
+ document.getElementById("subjectTag").textContent=SUBJECTS[sub];
+ document.getElementById("dayTag").textContent="Day "+day;
+ document.getElementById("numberTag").textContent=`Question ${num}/300`;
+ document.getElementById("questionBar").style.width=(num/300*100)+"%";
+ document.getElementById("questionText").textContent=current.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("solution").classList.remove("show");
+ document.getElementById("answerText").innerHTML="";
+ document.getElementById("explanation").innerHTML="";
+ let box=document.getElementById("options");box.innerHTML="";
+ current.options.forEach((op,i)=>{
+ let b=document.createElement("button");b.className="option";
+ b.textContent=String.fromCharCode(65+i)+". "+op;
+ b.onclick=()=>chooseAnswer(i,b);
+ box.appendChild(b);
+ });
+ let existing=data.attempts[key(current)];
+ if(existing){
+ let idx=current.options.indexOf(existing.selected);
+ if(idx>=0)chooseAnswer(idx,box.children[idx],true);
+ }
+}
+function chooseAnswer(index,btn,restoring=false){
+ if(selected!==null&&!restoring)return;
+ selected=index;
+ let correct=current.options[index]===current.answer;
+ let buttons=document.querySelectorAll("#options .option");
+ buttons.forEach((b,i)=>{
+ b.disabled=true;
+ if(current.options[i]===current.answer)b.classList.add("right");
+ else if(i===index&&!correct)b.classList.add("wrong");
+ });
+ document.getElementById("feedback").textContent=correct?"Correct answer! Well done.":"Incorrect answer. Check the correct answer and solution below.";
+ document.getElementById("feedback").style.color=correct?"#65d6ad":"#ff7777";
+ document.getElementById("answerText").innerHTML="<b>Correct Answer: "+current.answer+"</b>";
+ document.getElementById("explanation").innerHTML=current.solution;
+ document.getElementById("solution").classList.add("show");
+ if(!restoring){
+ let k=key(current);
+ let was=data.attempts[k];
+ if(!was){
+ data.attempts[k]={selected:current.options[index],correct};
+ if(correct)data.correct++;else data.incorrect++;
+ }else{
+ if(was.correct)data.correct--;else data.incorrect--;
+ data.attempts[k]={selected:current.options[index],correct};
+ if(correct)data.correct++;else data.incorrect++;
+ }
+ if(!correct){
+ if(!data.wrong.includes(k))data.wrong.push(k);
+ }else{
+ data.wrong=data.wrong.filter(x=>x!==k);
+ }
+ save();
+ }
+}
+function nextQuestion(){
+ if(!current)return;
+ let n=current.num;
+ if(n>=300){alert("You have reached question 300 for this subject. Choose another subject or day.");return}
+ document.getElementById("questionNumber").value=n+1;loadQuestion();
+}
+function previousQuestion(){
+ if(!current||current.num<=1)return;
+ document.getElementById("questionNumber").value=current.num-1;loadQuestion();
+}
+function bookmarkQuestion(){
+ if(!current)return;
+ let k=key(current);
+ if(data.bookmarks.includes(k)){
+ data.bookmarks=data.bookmarks.filter(x=>x!==k);
+ alert("Bookmark removed.");
+ }else{
+ data.bookmarks.push(k);alert("Question bookmarked.");
+ }
+ save();updateRevision();
+}
+function updateDashboard(){
+ let vals=Object.values(data.attempts);
+ let total=vals.length,correct=vals.filter(x=>x.correct).length;
+ let wrong=total-correct,accuracy=total?Math.round(correct/total*100):0;
+ document.getElementById("homeDone").textContent=total;
+ document.getElementById("homeCorrect").textContent=correct;
+ document.getElementById("homeWrong").textContent=wrong;
+ document.getElementById("homePercent").textContent=accuracy+"%";
+ document.getElementById("homeBar").style.width=(total/108000*100)+"%";
+}
+function updateRevision(){
+ document.getElementById("wrongCount").textContent=data.wrong.length;
+ document.getElementById("bookmarkCount").textContent=data.bookmarks.length;
+}
+function showRevision(mode){
+ revisionMode=mode;
+ let arr=mode==="wrong"?data.wrong:data.bookmarks;
+ let box=document.getElementById("revisionList");box.innerHTML="";
+ if(!arr.length){box.textContent="No questions here yet.";return}
+ arr.forEach(k=>{
+ let [day,sub,num]=k.split("-");
+ let q=question(Number(day),sub,Number(num));
+ let b=document.createElement("button");
+ b.className="option";
+ b.innerHTML=`Day ${day} • ${SUBJECTS[sub]} • Q${num}<br>${q.q}`;
+ b.onclick=()=>{
+ document.getElementById("daySelect").value=day;
+ document.getElementById("subjectSelect").value=sub;
+ document.getElementById("questionNumber").value=num;
+ showPage("practice",document.querySelectorAll("nav button")[1]);loadQuestion();
+ };
+ box.appendChild(b);
+ });
+}
+function updateProgress(){
+ let vals=Object.values(data.attempts);
+ let total=vals.length,correct=vals.filter(x=>x.correct).length,wrong=total-correct;
+ document.getElementById("totalAttempted").textContent=total;
+ document.getElementById("totalCorrect").textContent=correct;
+ document.getElementById("totalWrong").textContent=wrong;
+ document.getElementById("totalAccuracy").textContent=(total?Math.round(correct/total*100):0)+"%";
+ let box=document.getElementById("subjectProgress");box.innerHTML="";
+ Object.keys(SUBJECTS).forEach(sub=>{
+ let count=Object.entries(data.attempts).filter(([k])=>k.split("-")[1]===sub).length;
+ let p=Math.round(count/27000*100);
+ box.innerHTML+=`<p>${SUBJECTS[sub]}: ${count} / 27,000</p><div class="progress"><div style="width:${p}%"></div></div>`;
+ });
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="rrb-group-d-progress.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(event){
+ let file=event.target.files[0];if(!file)return;
+ let reader=new FileReader();
+ reader.onload=()=>{
+ try{data=JSON.parse(reader.result);save();alert("Progress imported successfully.");updateProgress()}
+ catch(e){alert("Invalid backup file.")}
+ };
+ reader.readAsText(file);
+}
+fillDays();updateDashboard();updateRevision();
+</script>
+</body>
+</html>
