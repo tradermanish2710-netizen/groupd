@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRB Group D | Shadow Study</title>
+<style>
+:root{
+ --bg:#0a1020;--card:#141e32;--card2:#1d2b43;
+ --line:#2b3b56;--txt:#f3f6ff;--muted:#9aaac2;
+ --green:#65d6ad;--blue:#78aaff;--red:#ff7777;
+ --gold:#ffc96b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);
+ font-family:Inter,Arial,sans-serif}
+header{padding:20px;background:linear-gradient(120deg,#182b49,#10182a);
+ border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:23px}
+header p{color:var(--muted);font-size:12px}
+nav{display:flex;gap:7px;padding:10px;overflow:auto;
+ background:#10192a;position:sticky;top:0;z-index:10}
+button,select,input{font:inherit}
+button{background:var(--card2);color:var(--txt);
+ border:1px solid var(--line);border-radius:10px;
+ padding:11px 13px;cursor:pointer}
+button.active,.primary{background:var(--green);color:#071910;
+ border-color:var(--green);font-weight:bold}
+button:disabled{opacity:.45}
+main{max-width:1000px;margin:auto;padding:14px}
+.page{display:none}.page.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);
+ border-radius:15px;padding:16px;margin-bottom:13px}
+h2{font-size:18px;margin:0 0 13px}
+h3{font-size:15px}
+.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card2);padding:13px;border-radius:12px}
+.stat b{display:block;color:var(--green);font-size:23px}
+.stat span{font-size:11px;color:var(--muted)}
+.progress{height:8px;background:#293750;border-radius:20px;
+ overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--green);width:0}
+select,input{width:100%;padding:11px;border-radius:9px;
+ background:var(--card2);border:1px solid var(--line);color:var(--txt);
+ margin:5px 0 12px}
+label{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.tag{display:inline-block;padding:5px 8px;border-radius:7px;
+ background:#293954;color:#d2e2ff;font-size:11px;margin:2px}
+.option{display:block;width:100%;text-align:left;margin:8px 0;
+ padding:13px;background:var(--card2)}
+.option.correct{border-color:var(--green);background:#163c35}
+.option.incorrect{border-color:var(--red);background:#422530}
+.solution{display:none;padding:14px;background:#102f2a;
+ border:1px solid #286b5a;border-radius:11px;margin-top:12px;line-height:1.7}
+.solution.show{display:block}
+.item{padding:12px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.formula{padding:12px;background:var(--card2);border-radius:10px;margin:8px 0}
+.formula b{color:var(--gold)}
+.bad{color:var(--red)}.good{color:var(--green)}
+.hidden{display:none!important}
+.smallbtn{padding:7px 9px;font-size:12px}
+#chart{width:100%;height:120px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>⚡ SHADOW STUDY</h1>
+ <p>RRB GROUP D • 90 DAYS • YOUR PERSONAL EXAM TRAINING SYSTEM</p>
+ <span class="tag">6 HOURS DAILY</span>
+ <span class="tag">1,200 QUESTIONS TARGET</span>
+ <span class="tag">CHAPTER-WISE LEARNING</span>
+</header>
+
+<nav id="nav">
+ <button class="active" onclick="page('dashboard',this)">Dashboard</button>
+ <button onclick="page('plan',this)">90-Day Plan</button>
+ <button onclick="page('learn',this)">Practice</button>
+ <button onclick="page('formulas',this)">Formula Sheet</button>
+ <button onclick="page('weak',this)">Weak Areas</button>
+ <button onclick="page('mock',this)">Mock Test</button>
+ <button onclick="page('analytics',this)">Analytics</button>
+</nav>
+
+<main>
+<!-- DASHBOARD -->
+<section id="dashboard" class="page show">
+ <div class="card">
+  <h2>Welcome Back, Warrior 👋</h2>
+  <p class="muted">Your goal: understand every chapter, solve questions and eliminate repeated mistakes.</p>
+  <div class="row">
+   <div><label>Today's study day</label><select id="dashDay"></select></div>
+   <div><label>Study phase</label><div id="phase" class="tag">Foundation</div></div>
+  </div>
+  <button class="primary" style="width:100%" onclick="openDay()">Continue Today's Study →</button>
+ </div>
+ <div class="grid">
+  <div class="stat"><b id="attempted">0</b><span>Questions attempted</span></div>
+  <div class="stat"><b id="accuracy">0%</b><span>Accuracy</span></div>
+  <div class="stat"><b id="streak">0</b><span>Study days completed</span></div>
+  <div class="stat"><b id="weakCount">0</b><span>Weak questions</span></div>
+ </div>
+ <div class="card">
+  <h2>Daily Question Target</h2>
+  <div id="subjectTargets"></div>
+  <p class="muted">Target: 300 questions per subject, 1,200 total.</p>
+ </div>
+ <div class="two">
+  <div class="card">
+   <h2>Today's 6-Hour Schedule</h2>
+   <div class="item">Mathematics <b>60 min</b></div>
+   <div class="item">Reasoning <b>60 min</b></div>
+   <div class="item">General Science <b>90 min</b></div>
+   <div class="item">General Awareness <b>60 min</b></div>
+   <div class="item">Practice + PYQs <b>60 min</b></div>
+   <div class="item">Revision + Error Book <b>30 min</b></div>
+  </div>
+  <div class="card">
+   <h2>Remember Today</h2>
+   <ul class="muted">
+    <li>Read the concept before solving.</li>
+    <li>Understand why an answer is correct.</li>
+    <li>Record every repeated mistake.</li>
+    <li>Revise formulas every day.</li>
+    <li>Do not guess without understanding.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan" class="page">
+ <div class="card">
+  <h2>Your 90-Day Roadmap</h2>
+  <div class="progress"><i id="planBar"></i></div>
+  <p class="muted" id="planText">0 of 90 days completed</p>
+  <div class="row">
+   <button onclick="showPhase(1)">Days 1–30 Foundation</button>
+   <button onclick="showPhase(2)">Days 31–60 Practice</button>
+   <button onclick="showPhase(3)">Days 61–90 Revision</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Day-wise Chapters</h2>
+  <div id="dayList"></div>
+ </div>
+</section>
+
+<!-- PRACTICE -->
+<section id="learn" class="page">
+ <div class="card">
+  <h2>Chapter Practice Room</h2>
+  <div class="row">
+   <div><label>Study day</label><select id="studyDay"></select></div>
+   <div><label>Subject</label>
+    <select id="subject">
+     <option value="math">Mathematics</option>
+     <option value="reason">Reasoning</option>
+     <option value="science">General Science</option>
+     <option value="gk">General Awareness</option>
+    </select>
+   </div>
+  </div>
+  <label>Chapter / topic</label>
+  <select id="chapter"></select>
+  <div class="row">
+   <div><label>Question number</label><input id="qnum" type="number" min="1" max="300" value="1"></div>
+   <div><label>Learning mode</label>
+    <select id="mode"><option value="learn">Learn with solution</option><option value="test">Test mode</option></select>
+   </div>
+  </div>
+  <button class="primary" style="width:100%" onclick="loadQ()">Start / Load Question</button>
+ </div>
+ <div class="card">
+  <div class="row">
+   <span class="tag" id="qsubject">Mathematics</span>
+   <span class="tag" id="qchapter">Chapter</span>
+   <span class="tag" id="qnumber">Question 1</span>
+  </div>
+  <div class="progress"><i id="qbar"></i></div>
+  <h2 id="question">Select a chapter and load your question.</h2>
+  <div id="options"></div>
+  <div id="feedback"></div>
+  <div class="solution" id="solution">
+   <h3>Correct Answer</h3>
+   <div id="answer"></div>
+   <h3>Simple Explanation / Solution</h3>
+   <div id="explanation"></div>
+  </div>
+  <div class="row" style="margin-top:13px">
+   <button onclick="previousQ()">← Previous</button>
+   <button onclick="bookmark()">☆ Save</button>
+   <button class="primary" onclick="nextQ()">Next →</button>
+  </div>
+ </div>
+</section>
+
+<!-- FORMULAS -->
+<section id="formulas" class="page">
+ <div class="card">
+  <h2>Chapter-wise Formula Library</h2>
+  <label>Subject</label>
+  <select id="formulaSubject" onchange="formulaChapters()">
+   <option value="math">Mathematics</option>
+   <option value="reason">Reasoning</option>
+   <option value="science">General Science</option>
+   <option value="gk">General Awareness</option>
+  </select>
+  <label>Chapter</label>
+  <select id="formulaChapter" onchange="showFormulas()"></select>
+  <div id="formulaContent"></div>
+ </div>
+</section>
+
+<!-- WEAK AREAS -->
+<section id="weak" class="page">
+ <div class="card">
+  <h2>⚠️ Your Mistake Notebook</h2>
+  <p class="muted">Questions you answered incorrectly are tracked. Repeated wrong answers increase their priority.</p>
+  <div class="grid">
+   <div class="stat"><b id="wrongTotal">0</b><span>Wrong questions</span></div>
+   <div class="stat"><b id="repeatTotal">0</b><span>Repeated mistakes</span></div>
+   <div class="stat"><b id="savedTotal">0</b><span>Saved questions</span></div>
+   <div class="stat"><b id="masteredTotal">0</b><span>Mastered questions</span></div>
+  </div>
+  <div id="weakList"></div>
+ </div>
+</section>
+
+<!-- MOCK -->
+<section id="mock" class="page">
+ <div class="card">
+  <h2>RRB Group D Mock Test</h2>
+  <p class="muted">Practice a 100-question test in 90 minutes. Score: +1 correct, −1/3 incorrect.</p>
+  <button class="primary" onclick="startMock()">Start Mock Test</button>
+  <div id="mockArea"></div>
+ </div>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="page">
+ <div class="card">
+  <h2>Your Performance Analytics</h2>
+  <div class="grid">
+   <div class="stat"><b id="aTotal">0</b><span>Attempted</span></div>
+   <div class="stat"><b id="aCorrect">0</b><span>Correct</span></div>
+   <div class="stat"><b id="aWrong">0</b><span>Incorrect</span></div>
+   <div class="stat"><b id="aAcc">0%</b><span>Accuracy</span></div>
+  </div>
+  <h3>Subject Performance</h3>
+  <div id="subjectStats"></div>
+  <h3>Chapter Performance</h3>
+  <div id="chapterStats"></div>
+ </div>
+ <div class="card">
+  <h2>Backup / Restore</h2>
+  <button class="primary" onclick="backup()">Download Progress Backup</button>
+  <input type="file" id="restoreFile" accept=".json">
+  <button onclick="restore()">Restore Backup</button>
+  <button onclick="resetProgress()">Reset All Progress</button>
+ </div>
+</section>
+</main>
+<footer>SHADOW STUDY • RRB GROUP D • Keep showing up.</footer>
+
+<script>
+const subjects=["math","reason","science","gk"];
+const names={math:"Mathematics",reason:"Reasoning",science:"General Science",gk:"General Awareness"};
+
+const plan=[
+["Percentage","Ratio & Proportion","Number & Alphabet Series","Life Processes"],
+["Time & Work","Coding-Decoding","Human Body","Chemical Reactions"],
+["Speed & Distance","Seating Arrangement","Electricity","Current Affairs"],
+["Mensuration","Syllogism","Reproduction","Light"],
+["Profit & Loss","Direction","Acids & Bases","Sports Awards"],
+["Number System","Analogy","Magnetism","Plant Tissues"],
+["Weekly Revision","Full Mock Test","Error Analysis","Formula Revision"]
+];
+
+const chapterBank={
+math:["Percentage","Ratio & Proportion","Number System","Simplification","Average","Profit & Loss","Simple & Compound Interest","Time & Work","Pipe & Cistern","Speed Time Distance","Mensuration","Geometry","Algebra","Statistics"],
+reason:["Number Series","Alphabet Series","Coding-Decoding","Analogy","Classification","Direction","Blood Relations","Syllogism","Seating Arrangement","Venn Diagram","Order & Ranking","Statement & Conclusion"],
+science:["Life Processes","Human Body","Chemical Reactions","Electricity","Reproduction","Light","Acids & Bases","Magnetism","Plant Tissues","Motion & Force","Atoms & Molecules","Environment"],
+gk:["Current Affairs","Sports Awards","Indian History","Geography","Polity","Economics","Static GK","Important Days","Books & Authors","Science & Technology","Government Schemes","Railway GK"]
+};
+
+const formulas={
+"Percentage":[["Percentage","(Part ÷ Whole) × 100"],["Value after increase","Original × (100 + rate) ÷ 100"],["Value after decrease","Original × (100 − rate) ÷ 100"],["Percentage change","(Change ÷ Original) × 100"]],
+"Ratio & Proportion":[["Ratio","a : b = a/b"],["Proportion","a/b = c/d"],["Fourth proportional","d = (b × c) ÷ a"]],
+"Number System":[["Even number","Divisible by 2"],["Divisibility by 3","Sum of digits divisible by 3"],["Divisibility by 9","Sum of digits divisible by 9"],["HCF × LCM","Product of two numbers (for two positive integers)"]],
+"Simplification":[["BODMAS","Brackets, Orders, Division, Multiplication, Addition, Subtraction"],["Fraction addition","a/b + c/d = (ad + bc)/bd"]],
+"Average":[["Average","Sum of observations ÷ Number of observations"],["Total","Average × Number of observations"]],
+"Profit & Loss":[["Profit","Selling Price − Cost Price"],["Loss","Cost Price − Selling Price"],["Profit %","Profit ÷ Cost Price × 100"],["Loss %","Loss ÷ Cost Price × 100"]],
+"Simple & Compound Interest":[["Simple Interest","(P × R × T) ÷ 100"],["Amount (SI)","Principal + Simple Interest"],["Compound Amount","P(1 + R/100)^T"]],
+"Time & Work":[["One day work","1 ÷ Total days"],["Combined work","1/A + 1/B"],["Total time","1 ÷ Combined daily work"]],
+"Pipe & Cistern":[["Filling rate","1 ÷ Filling time"],["Emptying rate","1 ÷ Emptying time"],["Net rate","Filling rate − Emptying rate"]],
+"Speed Time Distance":[["Speed","Distance ÷ Time"],["Distance","Speed × Time"],["Time","Distance ÷ Speed"],["km/h to m/s","Multiply by 5/18"],["m/s to km/h","Multiply by 18/5"]],
+"Mensuration":[["Rectangle area","Length × Breadth"],["Rectangle perimeter","2(Length + Breadth)"],["Square area","Side²"],["Circle area","πr²"],["Circle circumference","2πr"],["Cube volume","Side³"],["Cuboid volume","Length × Breadth × Height"]],
+"Geometry":[["Triangle angle sum","180°"],["Quadrilateral angle sum","360°"],["Pythagoras","Hypotenuse² = Base² + Perpendicular²"]],
+"Algebra":[["(a+b)²","a² + 2ab + b²"],["(a−b)²","a² − 2ab + b²"],["a²−b²","(a−b)(a+b)"]],
+"Statistics":[["Mean","Sum of observations ÷ Number of observations"]],
+"Number Series":[["Arithmetic progression","Next term = Previous term + common difference"],["Geometric progression","Next term = Previous term × common ratio"]],
+"Direction":[["Opposite directions","North–South; East–West"],["Right turn","90° clockwise"],["Left turn","90° anticlockwise"]],
+"Motion & Force":[["Speed","Distance ÷ Time"],["Newton's second law","Force = Mass × Acceleration"]],
+"Electricity":[["Ohm's Law","V = I × R"],["Power","P = V × I"],["Resistance in series","R = R1 + R2"]],
+"Light":[["Speed of light in vacuum","Approximately 3 × 10⁸ m/s"],["Mirror formula","1/f = 1/v + 1/u (sign convention applies)"]],
+"Acids & Bases":[["pH below 7","Acidic"],["pH equal to 7","Neutral at about 25°C"],["pH above 7","Basic"]],
+"Magnetism":[["Magnetic poles","Like poles repel; unlike poles attract"]],
+"Life Processes":[["Photosynthesis","Carbon dioxide + Water → Glucose + Oxygen (simplified)"]],
+"Chemical Reactions":[["Oxidation","Addition of oxygen or removal of hydrogen (basic definition)"],["Reduction","Removal of oxygen or addition of hydrogen (basic definition)"]]
+};
+
+const facts={
+science:[
+["What is the chemical formula of water?","H2O","Water has two hydrogen atoms and one oxygen atom."],
+["Which organ pumps blood?","Heart","The heart pumps blood throughout the body."],
+["What is the SI unit of force?","Newton","Force is measured in newtons."],
+["Which gas is used in aerobic respiration?","Oxygen","Cells use oxygen to release energy from food."],
+["What is the powerhouse of the cell?","Mitochondria","Mitochondria produce ATP, the usable energy currency of cells."],
+["What is the pH of neutral water at about 25°C?","7","A pH of 7 is neutral at approximately 25°C."],
+["Which vitamin is produced in skin with sunlight?","Vitamin D","Sunlight helps the skin synthesise vitamin D."],
+["Which gas do plants absorb in photosynthesis?","Carbon dioxide","Plants use carbon dioxide to make carbohydrates."],
+["What is the basic unit of life?","Cell","Living organisms are made of cells."],
+["Which blood cells help fight infection?","White blood cells","They are important components of the immune system."]
+],
+gk:[
+["What is the capital of India?","New Delhi","New Delhi is the capital of India."],
+["Who chaired the Drafting Committee of the Indian Constitution?","Dr. B. R. Ambedkar","Dr. Ambedkar chaired the Drafting Committee."],
+["When did the Constitution of India come into effect?","26 January 1950","This date is celebrated as Republic Day."],
+["What is India's national animal?","Bengal Tiger","The Bengal tiger is India's national animal."],
+["Who was the first President of India?","Dr. Rajendra Prasad","He was the first President of independent India."],
+["What is the currency of Japan?","Yen","The yen is Japan's official currency."],
+["Which is India's largest state by area?","Rajasthan","Rajasthan has the largest area among Indian states."],
+["Where is ISRO headquartered?","Bengaluru","ISRO's headquarters is in Bengaluru."],
+["What is India's national anthem?","Jana Gana Mana","Rabindranath Tagore wrote the national anthem."],
+["Which is the largest ocean?","Pacific Ocean","The Pacific is the world's largest ocean."]
+]
+};
+
+let db=JSON.parse(localStorage.getItem("shadowRRB")||'{"answers":{},"wrong":{},"saved":[],"completedDays":[],"mastered":[],"mock":[],"daily":{}}');
+let current=null,selected=null,mockQuestions=[],mockIndex=0,mockAnswers={};
+
+function persist(){localStorage.setItem("shadowRRB",JSON.stringify(db));refresh()}
+function key(q){return [q.day,q.sub,q.chapter,q.num].join("|")}
+function hash(n){return Math.abs(Math.sin(n*12.9898+78.233)*43758.5453)%1}
+function rnd(n,max){return Math.floor(hash(n)*max)}
+function shuffled(arr,seed){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(hash(seed+i)*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function phase(d){return d<=30?"Foundation":d<=60?"Practice":"Revision"}
+function dayTopics(d){
+ if(d<=7)return plan[d-1];
+ if(d<=30){
+  let i=(d-8)%6;
+  return [
+   ["Fractions & Decimals","Coding-Decoding","Nutrition","Indian History"],
+   ["Average","Analogy","Respiration","Indian Geography"],
+   ["Profit & Loss","Blood Relations","Human Body","Indian Polity"],
+   ["Simple Interest","Direction","Acids & Bases","Economics"],
+   ["Time & Work","Series","Electricity","Current Affairs"],
+   ["Mensuration","Syllogism","Environment","Static GK"]
+  ][i];
+ }
+ if(d<=60)return ["Chapter-wise PYQ Practice","Mixed Exam Questions","Previous Year Pattern","Speed & Accuracy Practice"];
+ if(d<=90)return ["Weak Chapter Revision","Formula & Fact Revision","Full Mock Test","Error Analysis"];
+}
+function daySubjects(d){
+ let t=dayTopics(d);
+ return {math:t[0],reason:t[1],science:t[2],gk:t[3]};
+}
+function fillDays(){
+ ["dashDay","studyDay"].forEach(id=>{
+ let s=document.getElementById(id);
+ for(let i=1;i<=90;i++){let o=document.createElement("option");o.value=i;o.textContent="Day "+i;s.appendChild(o)}
+ });
+}
+function page(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("show"));
+ document.getElementById(id).classList.add("show");
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="plan")renderPlan();
+ if(id==="weak")renderWeak();
+ if(id==="analytics")renderAnalytics();
+ if(id==="formulas"){formulaChapters()}
+}
+function openDay(){
+ let d=Number(document.getElementById("dashDay").value);
+ document.getElementById("studyDay").value=d;
+ page("learn",document.querySelectorAll("#nav button")[2]);
+ updateChapters();
+ loadQ();
+}
+function showPhase(p){
+ let d=p===1?1:p===2?31:61;
+ document.getElementById("dayList").scrollIntoView({behavior:"smooth"});
+ renderPlan(d);
+}
+function renderPlan(start=1){
+ let box=document.getElementById("dayList");box.innerHTML="";
+ for(let d=start;d<start+30&&d<=90;d++){
+  let topics=daySubjects(d);
+  let done=db.completedDays.includes(d);
+  let el=document.createElement("div");el.className="item";
+  el.innerHTML=`<div class="row"><div><b>Day ${d}</b> <span class="tag">${phase(d)}</span><div class="muted">${Object.values(topics).join(" • ")}</div></div><button class="smallbtn ${done?"":"primary"}">${done?"Completed ✓":"Study Day"}</button></div>`;
+  el.querySelector("button").onclick=()=>{
+   document.getElementById("dashDay").value=d;
+   document.getElementById("studyDay").value=d;
+   openDay();
+  };
+  box.appendChild(el);
+ }
+}
+function updateChapters(){
+ let s=document.getElementById("subject").value;
+ let d=Number(document.getElementById("studyDay").value);
+ let chapter=document.getElementById("chapter");
+ chapter.innerHTML="";
+ let topics=daySubjects(d);
+ let list=[topics[s],...chapterBank[s]];
+ [...new Set(list)].forEach(x=>{let o=document.createElement("option");o.value=x;o.textContent=x;chapter.appendChild(o)});
+}
+document.getElementById("subject").addEventListener("change",updateChapters);
+document.getElementById("studyDay").addEventListener("change",updateChapters);
+
+function makeQ(d,s,ch,n){
+ let seed=d*100000+subjects.indexOf(s)*10000+n*7+ch.length;
+ let q="",ans="",sol="",opts=[];
+ if(s==="math"){
+  let a=10+rnd(seed,90),b=2+rnd(seed+1,15),type=n%5;
+  if(ch==="Percentage"||type===0){
+   let p=5+rnd(seed+2,40);ans=+(a*p/100).toFixed(2);
+   q=`Find ${p}% of ${a}.`;
+   sol=`Formula: Percentage value = Number × Rate ÷ 100.<br>= ${a} × ${p} ÷ 100<br>= ${ans}.`;
+  }else if(ch==="Ratio & Proportion"||type===1){
+   ans=a+b;q=`Two numbers are ${a} and ${b}. What is their sum?`;
+   sol=`Add the two numbers: ${a} + ${b} = ${ans}.`;
+  }else if(ch==="Time & Work"||type===2){
+   ans=a*b;q=`A worker completes ${a} units in one day. How much work in ${b} days?`;
+   sol=`Total work = Daily work × Number of days.<br>= ${a} × ${b} = ${ans} units.`;
+  }else if(ch==="Speed Time Distance"||type===3){
+   ans=a*b;q=`A vehicle travels at ${a} km/h for ${b} hours. Find the distance.`;
+   sol=`Distance = Speed × Time.<br>= ${a} × ${b} = ${ans} km.`;
+  }else{
+   ans=a+b;q=`Calculate ${a} + ${b}.`;
+   sol=`Add the two numbers.<br>${a} + ${b} = ${ans}.`;
+  }
+ }else if(s==="reason"){
+  if(ch.includes("Series")||n%3===0){
+   let first=2+rnd(seed,20),diff=2+rnd(seed+1,9);
+   let seq=[first,first+diff,first+2*diff,first+3*diff];
+   ans=first+4*diff;q=`Find the next number: ${seq.join(", ")}, ?`;
+   sol=`Difference is +${diff} each time.<br>${seq[3]} + ${diff} = ${ans}.`;
+  }else if(ch==="Direction"){
+   ans="South";q="A person faces North and turns 180°. Which direction now?";
+   sol="A 180° turn means facing the opposite direction. Opposite of North is South.";
+  }else{
+   let x=2+rnd(seed,20);ans=x*2;
+   q=`If the rule is ×2, what is the result of ${x}?`;
+   sol=`Multiply by 2.<br>${x} × 2 = ${ans}.`;
+  }
+ }else{
+  let bank=facts[s];
+  let f=bank[(n-1)%bank.length];q=f[0];ans=f[1];sol=f[2];
+ }
+ opts=[String(ans)];
+ if(typeof ans==="number"){
+  let step=Math.max(1,Math.ceil(Math.abs(ans)*.15));
+  for(let i=1;opts.length<4;i++){
+   let v=+(ans+(i%2?step:-step)*i).toFixed(2);
+   if(!opts.includes(String(v)))opts.push(String(v));
+  }
+ }else{
+  let bank=facts[s]||[];
+  bank.forEach(x=>{if(x[1]!==ans&&opts.length<4)opts.push(x[1])});
+  ["None of these","Cannot be determined","All of these"].forEach(x=>{if(opts.length<4)opts.push(x)});
+ }
+ while(opts.length<4)opts.push("Option "+(opts.length+1));
+ opts=shuffled(opts,seed);
+ return {day:d,sub:s,chapter:ch,num:n,q,answer:String(ans),solution:sol,options:opts};
+}
+function loadQ(){
+ let d=Number(document.getElementById("studyDay").value);
+ let s=document.getElementById("subject").value;
+ let ch=document.getElementById("chapter").value;
+ let n=Math.max(1,Math.min(300,Number(document.getElementById("qnum").value)||1));
+ document.getElementById("qnum").value=n;
+ current=makeQ(d,s,ch,n);selected=null;
+ document.getElementById("qsubject").textContent=names[s];
+ document.getElementById("qchapter").textContent=ch;
+ document.getElementById("qnumber").textContent=`Q ${n}/300`;
+ document.getElementById("qbar").style.width=n/300*100+"%";
+ document.getElementById("question").textContent=current.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("solution").classList.remove("show");
+ let box=document.getElementById("options");box.innerHTML="";
+ current.options.forEach((x,i)=>{
+  let b=document.createElement("button");b.className="option";
+  b.textContent=String.fromCharCode(65+i)+". "+x;
+  b.onclick=()=>answer(i);box.appendChild(b);
+ });
+ let old=db.answers[key(current)];
+ if(old)answer(current.options.indexOf(old.choice),true);
+}
+function answer(i,restore=false){
+ if(i<0||!current)return;
+ if(selected!==null&&!restore)return;
+ selected=i;
+ let correct=current.options[i]===current.answer;
+ document.querySelectorAll("#options button").forEach((b,j)=>{
+  b.disabled=true;
+  if(current.options[j]===current.answer)b.classList.add("correct");
+  else if(j===i&&!correct)b.classList.add("incorrect");
+ });
+ document.getElementById("feedback").innerHTML=correct?
+ '<span class="good">✓ Correct answer!</span>':'<span class="bad">✗ Incorrect. Study the explanation.</span>';
+ document.getElementById("answer").innerHTML="<b>"+current.answer+"</b>";
+ document.getElementById("explanation").innerHTML=current.solution;
+ document.getElementById("solution").classList.add("show");
+ if(restore)return;
+ let k=key(current),old=db.answers[k];
+ if(old){if(old.correct)db.correct=0; }
+ let prev=db.wrong[k]?.count||0;
+ db.answers[k]={choice:current.options[i],correct};
+ if(!correct){
+  db.wrong[k]={
+   day:current.day,sub:current.sub,chapter:current.chapter,num:current.num,
+   count:prev+1,question:current.q,answer:current.answer,solution:current.solution
+  };
+ }else{
+  if(db.wrong[k])db.wrong[k].lastCorrect=true;
+ }
+ persist();
+}
+function nextQ(){
+ if(!current)return;
+ if(current.num===300){alert("You completed this subject's 300 questions!");return}
+ document.getElementById("qnum").value=current.num+1;loadQ();
+}
+function previousQ(){
+ if(!current||current.num<=1)return;
+ document.getElementById("qnum").value=current.num-1;loadQ();
+}
+function bookmark(){
+ if(!current)return;
+ let k=key(current);
+ if(db.saved.includes(k))db.saved=db.saved.filter(x=>x!==k);
+ else db.saved.push(k);
+ persist();
+ alert("Bookmark updated.");
+}
+function formulaChapters(){
+ let s=document.getElementById("formulaSubject").value;
+ let select=document.getElementById("formulaChapter");select.innerHTML="";
+ chapterBank[s].forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;select.appendChild(o)});
+ showFormulas();
+}
+function showFormulas(){
+ let ch=document.getElementById("formulaChapter").value;
+ let items=formulas[ch]||[];
+ let box=document.getElementById("formulaContent");
+ box.innerHTML=items.length?items.map(x=>`<div class="formula"><b>${x[0]}</b><br>${x[1]}</div>`).join(""):"<p class='muted'>Formula notes for this chapter will be added in the next content update. Use the chapter concept and your notes meanwhile.</p>";
+}
+function renderWeak(){
+ let entries=Object.entries(db.wrong).filter(x=>!x[1].lastCorrect);
+ document.getElementById("wrongTotal").textContent=entries.length;
+ document.getElementById("repeatTotal").textContent=entries.filter(x=>x[1].count>1).length;
+ document.getElementById("savedTotal").textContent=db.saved.length;
+ document.getElementById("masteredTotal").textContent=db.mastered.length;
+ let box=document.getElementById("weakList");box.innerHTML="";
+ if(!entries.length)box.innerHTML="<p class='muted'>No wrong answers recorded. Keep practising!</p>";
+ entries.sort((a,b)=>b[1].count-a[1].count).forEach(([k,x])=>{
+  let div=document.createElement("div");div.className="item";
+  div.innerHTML=`<b>${x.question}</b><p class="muted">${names[x.sub]} • ${x.chapter} • Day ${x.day} • Question ${x.num}</p><span class="tag">Wrong ${x.count} time(s)</span><p>Correct answer: <b class="good">${x.answer}</b></p><p class="muted">${x.solution}</p><button class="smallbtn primary">Practise again</button> <button class="smallbtn">Mark mastered</button>`;
+  let buttons=div.querySelectorAll("button");
+  buttons[0].onclick=()=>{
+   document.getElementById("studyDay").value=x.day;
+   document.getElementById("subject").value=x.sub;updateChapters();
+   document.getElementById("chapter").value=x.chapter;
+   document.getElementById("qnum").value=x.num;page("learn");loadQ();
+  };
+  buttons[1].onclick=()=>{db.mastered.push(k);delete db.wrong[k];persist();renderWeak()};
+  box.appendChild(div);
+ });
+}
+function startMock(){
+ mockQuestions=[];mockAnswers={};mockIndex=0;
+ for(let i=1;i<=100;i++){
+  let s=subjects[(i-1)%4],ch=chapterBank[s][i%chapterBank[s].length];
+  mockQuestions.push(makeQ(90,s,ch,i));
+ }
+ renderMock();
+}
+function renderMock(){
+ let box=document.getElementById("mockArea");
+ if(mockIndex>=100){
+  let score=0,correct=0,wrong=0;
+  mockQuestions.forEach((q,i)=>{
+   if(mockAnswers[i]===q.answer){score++;correct++}
+   else if(mockAnswers[i]!==undefined){score-=1/3;wrong++}
+  });
+  box.innerHTML=`<h3>Mock completed!</h3><h2>Score: ${score.toFixed(2)} / 100</h2><p>Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${100-correct-wrong}</p>`;
+  db.mock.push({date:new Date().toLocaleDateString(),score:score.toFixed(2),correct,wrong});
+  persist();return;
+ }
+ let q=mockQuestions[mockIndex];
+ box.innerHTML=`<p class="tag">Question ${mockIndex+1}/100</p><h3>${q.q}</h3>`;
+ q.options.forEach(x=>{
+  let b=document.createElement("button");b.className="option";b.textContent=x;
+  if(mockAnswers[mockIndex]===x)b.classList.add("correct");
+  b.onclick=()=>{mockAnswers[mockIndex]=x;renderMock()};
+  box.appendChild(b);
+ });
+ let row=document.createElement("div");row.className="row";
+ let prev=document.createElement("button");prev.textContent="Previous";prev.onclick=()=>{mockIndex=Math.max(0,mockIndex-1);renderMock()};
+ let next=document.createElement("button");next.textContent=mockIndex===99?"Submit":"Next";next.className="primary";next.onclick=()=>{mockIndex++;renderMock()};
+ row.append(prev,next);box.append(row);
+}
+function renderAnalytics(){
+ let vals=Object.values(db.answers),total=vals.length;
+ let correct=vals.filter(x=>x.correct).length,wrong=total-correct;
+ document.getElementById("aTotal").textContent=total;
+ document.getElementById("aCorrect").textContent=correct;
+ document.getElementById("aWrong").textContent=wrong;
+ document.getElementById("aAcc").textContent=(total?Math.round(correct/total*100):0)+"%";
+ let box=document.getElementById("subjectStats");box.innerHTML="";
+ subjects.forEach(s=>{
+  let count=Object.entries(db.answers).filter(([k])=>k.split("|")[1]===s).length;
+  box.innerHTML+=`<p>${names[s]}: ${count} questions attempted</p><div class="progress"><i style="width:${Math.min(100,count/1080*100)}%"></i></div>`;
+ });
+ let chapters={};
+ Object.entries(db.answers).forEach(([k,v])=>{
+  let ch=k.split("|")[2];if(!chapters[ch])chapters[ch]={n:0,c:0};
+  chapters[ch].n++;if(v.correct)chapters[ch].c++;
+ });
+ let cb=document.getElementById("chapterStats");cb.innerHTML="";
+ Object.entries(chapters).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).forEach(([ch,x])=>{
+  cb.innerHTML+=`<p>${ch}: ${Math.round(x.c/x.n*100)}% accuracy (${x.n} attempts)</p>`;
+ });
+}
+function refresh(){
+ let vals=Object.values(db.answers),total=vals.length;
+ let correct=vals.filter(x=>x.correct).length;
+ document.getElementById("attempted").textContent=total;
+ document.getElementById("accuracy").textContent=(total?Math.round(correct/total*100):0)+"%";
+ document.getElementById("streak").textContent=db.completedDays.length;
+ document.getElementById("weakCount").textContent=Object.values(db.wrong).filter(x=>!x.lastCorrect).length;
+ document.getElementById("planBar").style.width=db.completedDays.length/90*100+"%";
+ document.getElementById("planText").textContent=db.completedDays.length+" of 90 days completed";
+ let box=document.getElementById("subjectTargets");box.innerHTML="";
+ subjects.forEach(s=>{
+  let n=Object.keys(db.answers).filter(k=>k.split("|")[1]===s).length;
+  box.innerHTML+=`<p>${names[s]} <b>${n}/300 daily target*</b></p><div class="progress"><i style="width:${Math.min(100,n/300*100)}%"></i></div>`;
+ });
+}
+function backup(){
+ let blob=new Blob([JSON.stringify(db)],{type:"application/json"});
+ let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="RRB-Shadow-Study-Backup.json";a.click();
+}
+function restore(){
+ let file=document.getElementById("restoreFile").files[0];if(!file)return alert("Choose a backup file first.");
+ let reader=new FileReader();reader.onload=()=>{
+ try{db=JSON.parse(reader.result);persist();alert("Backup restored.");}
+ catch(e){alert("Invalid backup file.");}
+ };reader.readAsText(file);
+}
+function resetProgress(){
+ if(confirm("This will permanently clear progress in this browser. Export a backup first. Continue?")){
+  localStorage.removeItem("shadowRRB");location.reload();
+ }
+}
+fillDays();
+updateChapters();
+formulaChapters();
+refresh();
+</script>
+</body>
+</html>
